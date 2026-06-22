@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Midnight Parcel is a Roblox anomaly-inspection game. Sort ordinary deliveries, quarantine impossible packages, and survive the night shift.">
+  <meta property="og:title" content="Midnight Parcel - Would you play this Roblox game?">
+  <meta property="og:description" content="Inspect the package. Trust the manifest. Do not let the wrong parcel leave.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070b11">
+  <title>Midnight Parcel - Roblox Game Preview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <nav>
+    <a class="brand" href="#top" aria-label="Midnight Parcel home">
+      <span class="brand-mark">MP</span>
+      <span>MIDNIGHT PARCEL</span>
+    </a>
+    <div class="nav-actions">
+      <button class="text-button" id="shareTop">Share concept</button>
+      <a class="nav-cta" href="#playtest">Try the inspection</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A ROBLOX NIGHT-SHIFT HORROR GAME</p>
+        <h1>SORT WHAT<br><em>SHOULD</em> ARRIVE.</h1>
+        <p class="lede">Every parcel has a destination. Some have a pulse. Inspect the label, study the clues, and decide what leaves the warehouse before sunrise.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#playtest">Inspect a parcel <span>→</span></a>
+          <button class="secondary-button" id="shareHero">Ask your friends</button>
+        </div>
+        <div class="quick-stats" aria-label="Game features">
+          <div><strong>1-6</strong><span>PLAYERS</span></div>
+          <div><strong>8</strong><span>PARCEL SHIFT</span></div>
+          <div><strong>∞</strong><span>ANOMALIES</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="A suspicious package at a warehouse inspection station">
+        <div class="warning-tape tape-one">INSPECT • VERIFY • ROUTE • INSPECT • VERIFY • ROUTE •</div>
+        <div class="warehouse">
+          <div class="ceiling-light"></div>
+          <div class="station-sign">INSPECTION 03</div>
+          <div class="scanner-beam"></div>
+          <div class="desk"></div>
+          <div class="package hero-package">
+            <div class="box-top"></div>
+            <div class="box-front">
+              <div class="shipping-label">
+                <b>MP-03-6166</b>
+                <span>TO: WILLOW ST.</span>
+                <span>WT: 2.0 KG</span>
+                <i>ROUTE 13</i>
+              </div>
+              <div class="scratch">OPEN ME</div>
+            </div>
+            <div class="box-side"></div>
+          </div>
+          <div class="floor-grid"></div>
+          <span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>
+        </div>
+        <div class="status-card">
+          <span class="pulse-dot"></span>
+          <div><small>SCANNER STATUS</small><strong>UNIDENTIFIED PULSE</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Game loop">
+      <span>READ THE MANIFEST</span><i>◆</i><span>SPOT THE IMPOSSIBLE</span><i>◆</i><span>MAKE THE CALL</span><i>◆</i><span>SURVIVE THE SHIFT</span>
+    </section>
+
+    <section class="playtest-section" id="playtest">
+      <div class="section-intro">
+        <p class="eyebrow"><span></span> INTERACTIVE CONCEPT TEST</p>
+        <h2>YOU'RE ON THE CLOCK.</h2>
+        <p>One parcel. One decision. Would you let it through?</p>
+      </div>
+
+      <div class="game-shell">
+        <div class="game-topbar">
+          <div class="game-logo">MIDNIGHT PARCEL</div>
+          <div class="game-stats"><span>SHIFT 01</span><span id="scoreText">$0</span><span id="livesText">♥ ♥ ♥</span></div>
+        </div>
+        <div class="game-progress"><span id="progressBar"></span></div>
+        <div class="game-stage">
+          <div class="manifest-panel">
+            <div class="paper-heading">
+              <span>PARCEL INSPECTION</span>
+              <b id="parcelNumber">MP-01-4827</b>
+            </div>
+            <dl>
+              <div><dt>CONTENTS</dt><dd id="contents">Antique desk lamp</dd></div>
+              <div><dt>DESTINATION</dt><dd id="destination">North Pier Office</dd></div>
+              <div><dt>LISTED WEIGHT</dt><dd id="weight">4 KG</dd></div>
+            </dl>
+            <div class="clue-box">
+              <small>OBSERVATION</small>
+              <p id="clue">The return address is this warehouse.</p>
+            </div>
+            <div class="scan-line"><span>SCANNER</span><p id="scanClue">Label ink predates the building.</p></div>
+          </div>
+          <div class="decision-panel">
+            <p class="decision-label">YOUR DECISION</p>
+            <button class="decision accept" data-decision="accept"><span>✓</span><b>ACCEPT</b><small>Route for delivery</small></button>
+            <button class="decision quarantine" data-decision="quarantine"><span>×</span><b>QUARANTINE</b><small>Seal in containment</small></button>
+            <p class="keyboard-hint">PRESS 1 OR 2</p>
+          </div>
+          <div class="result-overlay" id="resultOverlay" aria-live="polite">
+            <div>
+              <span id="resultIcon">✓</span>
+              <h3 id="resultTitle">CORRECT CALL</h3>
+              <p id="resultCopy">The parcel has been contained.</p>
+              <button id="nextParcel">Next parcel →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <article>
+        <span class="feature-number">01</span>
+        <div class="feature-icon eye-icon"></div>
+        <h3>NOTICE EVERYTHING</h3>
+        <p>Wrong weights. Impossible shadows. Labels that rewrite themselves when you look away.</p>
+      </article>
+      <article>
+        <span class="feature-number">02</span>
+        <div class="feature-icon team-icon"><i></i><i></i><i></i></div>
+        <h3>WORK THE NIGHT TOGETHER</h3>
+        <p>Up to six inspectors run personal stations while the warehouse grows less predictable.</p>
+      </article>
+      <article>
+        <span class="feature-number">03</span>
+        <div class="feature-icon scanner-icon"></div>
+        <h3>UPGRADE YOUR SCANNER</h3>
+        <p>Earn cash from correct calls, reveal deeper clues, and chase a perfect-shift streak.</p>
+      </article>
+    </section>
+
+    <section class="poll-section" id="vote">
+      <div class="poll-copy">
+        <p class="eyebrow"><span></span> PLAYER INTEREST CHECK</p>
+        <h2>WOULD YOU CLOCK IN?</h2>
+        <p>This is an early playable concept. Your answer decides whether Midnight Parcel gets a full Roblox release.</p>
+      </div>
+      <div class="poll-card">
+        <p>Would you play Midnight Parcel with friends?</p>
+        <div class="vote-grid">
+          <a class="vote yes" data-vote="YES - I would play this" href="#" target="_blank" rel="noopener"><span>YES</span><small>I’d play this</small></a>
+          <a class="vote maybe" data-vote="MAYBE - I want to see more" href="#" target="_blank" rel="noopener"><span>MAYBE</span><small>Show me more</small></a>
+          <a class="vote no" data-vote="NO - Not for me yet" href="#" target="_blank" rel="noopener"><span>NOT YET</span><small>Needs something</small></a>
+        </div>
+        <small class="poll-note">Voting opens a short GitHub feedback form. No email required.</small>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <p>THE NEXT PARCEL ARRIVES AT</p>
+      <div class="countdown"><span>00<small>HRS</small></span><b>:</b><span>00<small>MIN</small></span><b>:</b><span>13<small>SEC</small></span></div>
+      <h2>YOUR INSPECTION STATION.</h2>
+      <button class="primary-button" id="shareBottom">Share Midnight Parcel <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="brand-mark">MP</span><span>MIDNIGHT PARCEL</span></div>
+    <p>CONCEPT PREVIEW • BUILT FOR ROBLOX</p>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="share-toast" id="shareToast">Link copied. Ask them if they'd clock in.</div>
+  <script src="app.js"></script>
+</body>
+</html>
